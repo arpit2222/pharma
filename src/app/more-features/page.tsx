@@ -186,9 +186,9 @@ export default function MoreFeaturesPage() {
       <section className="bg-gradient-to-br from-teal-950 via-teal-900 to-emerald-900 text-white border-b border-teal-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <div className="max-w-3xl space-y-4">
-            <Badge className="bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 hover:bg-emerald-400/20 px-3 py-1 text-xs">
-              <Sparkles className="h-3.5 w-3.5 mr-1.5" />
-              Roadmap & Optional Add-On Modules • Pharmacy Growth OS
+            <Badge className="bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 hover:bg-emerald-400/20 px-3 py-1 text-xs whitespace-normal h-auto">
+              <Sparkles className="h-3.5 w-3.5 mr-1.5 shrink-0" />
+              Pharmacy Growth OS • Optional Add-On Modules
             </Badge>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
               Turn Mandatory UP FSDA Compliance Into Your Pharmacy’s Growth Engine
@@ -237,7 +237,7 @@ export default function MoreFeaturesPage() {
           </div>
 
           <Tabs defaultValue="bill" className="max-w-4xl mx-auto">
-            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto p-1 bg-slate-100">
+            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 !h-auto gap-1 p-1.5 bg-slate-100">
               <TabsTrigger value="bill" className="py-2.5 text-xs sm:text-sm">
                 <Receipt className="h-4 w-4 mr-1.5 text-teal-700" />
                 1. Instant WhatsApp Bill

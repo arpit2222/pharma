@@ -270,7 +270,7 @@ export default function PublicCompliancePortalPage() {
               </div>
               <div>
                 <p className="text-xs text-slate-500">{t(lang, "validUpto")}</p>
-                <p className="text-base font-bold text-slate-900 font-mono">
+                <p className="text-sm sm:text-base font-bold text-slate-900 font-mono whitespace-nowrap">
                   {profile.licenseValidUpto}
                 </p>
               </div>

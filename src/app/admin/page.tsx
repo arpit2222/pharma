@@ -308,7 +308,7 @@ export default function AdminDashboardPage() {
 
       {/* Main Admin Tabs */}
       <Tabs defaultValue="csv" className="space-y-5">
-        <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 h-auto p-1 bg-slate-100">
+        <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 !h-auto gap-1 p-1.5 bg-slate-100">
           <TabsTrigger value="csv" className="py-2 text-xs sm:text-sm">
             <FileSpreadsheet className="h-4 w-4 mr-1.5" />
             CSV / Excel Upload

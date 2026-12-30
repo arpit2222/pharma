@@ -4,12 +4,15 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowDown,
   ArrowRight,
   Building2,
   CalendarClock,
   CheckCircle2,
   Clock,
   FileBadge2,
+  FileCheck2,
+  HeartPulse,
   MapPin,
   MessageCircle,
   PackageCheck,
@@ -18,7 +21,9 @@ import {
   QrCode,
   Search,
   ShieldCheck,
+  Snowflake,
   Sparkles,
+  Stethoscope,
   Store,
   UserCheck,
 } from "lucide-react";
@@ -124,10 +129,22 @@ export default function PublicCompliancePortalPage() {
     timeZone: "Asia/Kolkata",
   });
 
+  const scrollToStock = () => {
+    const el = document.getElementById("live-stock");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    scrollToStock();
+  };
+
   const renderStatusBadge = (status: StockStatus, qty: number) => {
     if (status === "in_stock") {
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-medium text-emerald-800 whitespace-nowrap">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           {t(lang, "inStock")} ({qty})
         </span>
@@ -135,42 +152,91 @@ export default function PublicCompliancePortalPage() {
     }
     if (status === "low_stock") {
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-medium text-amber-800">
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-medium text-amber-800 whitespace-nowrap">
           <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
           {t(lang, "lowStock")} ({qty})
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 text-xs font-medium text-red-700">
+      <span className="inline-flex items-center gap-1 rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 text-xs font-medium text-red-700 whitespace-nowrap">
         <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
         {t(lang, "outOfStock")}
       </span>
     );
   };
 
-  const quickChips = ["Paracetamol", "Diabetes Care", "Cardiac & BP", "Antibiotics", "Hospital Injectables"];
+  const quickChips = [
+    "Paracetamol",
+    "Diabetes Care",
+    "Cardiac & BP",
+    "Antibiotics",
+    "Hospital Injectables",
+  ];
+
+  const careServices = [
+    {
+      icon: FileCheck2,
+      title: t(lang, "service1Title"),
+      desc: t(lang, "service1Desc"),
+      accent: "bg-teal-50 text-teal-700",
+    },
+    {
+      icon: HeartPulse,
+      title: t(lang, "service2Title"),
+      desc: t(lang, "service2Desc"),
+      accent: "bg-emerald-50 text-emerald-700",
+    },
+    {
+      icon: Snowflake,
+      title: t(lang, "service3Title"),
+      desc: t(lang, "service3Desc"),
+      accent: "bg-sky-50 text-sky-700",
+    },
+    {
+      icon: Stethoscope,
+      title: t(lang, "service4Title"),
+      desc: t(lang, "service4Desc"),
+      accent: "bg-amber-50 text-amber-700",
+    },
+  ];
 
   return (
-    <div className="space-y-8 pb-8">
-      {/* Hero Banner */}
-      <section className="border-b border-teal-100 bg-gradient-to-b from-teal-50/90 via-white to-slate-50/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-            <div className="space-y-2.5 max-w-3xl">
+    <div className="space-y-12 pb-10">
+      {/* =====================================================================
+          1. MODERN HEALTHCARE WEBSITE HERO SECTION
+      ====================================================================== */}
+      <section className="relative overflow-hidden border-b border-teal-100 bg-gradient-to-b from-teal-50/90 via-white to-slate-50/40">
+        {/* Subtle decorative background glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-emerald-200/30 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-teal-200/25 blur-3xl"
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Column: Editorial Brand Headline, Hero Search & CTAs */}
+            <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge className="bg-emerald-600 hover:bg-emerald-600 text-white gap-1 px-2.5 py-0.5">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  {t(lang, "verifiedActive")}
-                </Badge>
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3.5 py-1 text-xs font-semibold text-emerald-800 shadow-2xs">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  {t(lang, "heroEyebrow")}
+                </span>
                 <Badge
                   variant="outline"
-                  className="bg-white border-teal-200 text-teal-800 font-medium"
+                  className="bg-teal-50/80 border-teal-200 text-teal-900 font-medium text-xs"
                 >
                   {storeMode === "hospital" ? (
                     <span className="inline-flex items-center gap-1">
                       <Building2 className="h-3.5 w-3.5" />
-                      {t(lang, "hospitalMode")} (PTR / PTC Enabled)
+                      {t(lang, "hospitalMode")} (PTR / PTC)
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1">
@@ -181,98 +247,218 @@ export default function PublicCompliancePortalPage() {
                 </Badge>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                {lang === "hi" ? profile.storeNameHi : profile.storeName}
-              </h1>
-              <p className="text-sm sm:text-base text-slate-600 flex items-start gap-1.5">
-                <MapPin className="h-4 w-4 text-teal-700 shrink-0 mt-1" />
-                <span>
-                  {lang === "hi" ? profile.addressLineHi : profile.addressLine},{" "}
-                  {profile.district}, {profile.state} – {profile.pincode}
-                </span>
-              </p>
-            </div>
-
-            {/* Live 7-Day Weekly Freshness Pill */}
-            <div
-              className={`rounded-xl border p-4 min-w-[270px] shadow-xs ${
-                compliance.level === "compliant"
-                  ? "bg-white border-emerald-200"
-                  : compliance.level === "warning"
-                  ? "bg-amber-50 border-amber-300"
-                  : "bg-red-50 border-red-300"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1">
-                  <CalendarClock className="h-3.5 w-3.5 text-teal-700" />
-                  {t(lang, "lastUpdated")}
-                </span>
-                {compliance.level === "compliant" ? (
-                  <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 text-[10px]">
-                    ≤ 7 Days OK
-                  </Badge>
-                ) : (
-                  <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100 text-[10px]">
-                    <AlertTriangle className="h-3 w-3 mr-0.5" />
-                    Due Soon
-                  </Badge>
-                )}
-              </div>
-              <p className="text-sm font-bold text-slate-900">{lastUpdatedFormatted}</p>
-              <p className="text-xs text-slate-600 mt-1">
-                {compliance.level === "overdue" ? (
-                  <span className="text-red-700 font-semibold">{t(lang, "overdue")}</span>
-                ) : (
-                  <>
-                    {t(lang, "daysRemaining")}:{" "}
-                    <strong className="text-teal-800">
-                      {compliance.daysRemaining} {t(lang, "days")} {compliance.hoursRemaining}h
-                    </strong>
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-
-          {/* Quick KPI Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 flex items-center gap-3 shadow-2xs">
-              <div className="h-10 w-10 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-                <Pill className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">Published SKUs</p>
-                <p className="text-lg font-bold text-slate-900">{stats.total}</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 flex items-center gap-3 shadow-2xs">
-              <div className="h-10 w-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                <PackageCheck className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">{t(lang, "inStock")}</p>
-                <p className="text-lg font-bold text-emerald-700">{stats.inStock}</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 flex items-center gap-3 shadow-2xs">
-              <div className="h-10 w-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-                <Clock className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">{t(lang, "lowStock")}</p>
-                <p className="text-lg font-bold text-amber-700">{stats.lowStock}</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 flex items-center gap-3 shadow-2xs">
-              <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-                <FileBadge2 className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">{t(lang, "validUpto")}</p>
-                <p className="text-sm sm:text-base font-bold text-slate-900 font-mono whitespace-nowrap">
-                  {profile.licenseValidUpto}
+              <div className="space-y-3">
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+                  {t(lang, "heroHeadline")}
+                </h1>
+                <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                  {t(lang, "heroSubheadline")}
                 </p>
+              </div>
+
+              {/* Integrated Hero Medicine Search Bar */}
+              <form
+                onSubmit={handleHeroSearchSubmit}
+                className="flex flex-col sm:flex-row gap-2 p-2 rounded-2xl bg-white border border-slate-200/90 shadow-md max-w-2xl"
+              >
+                <div className="relative flex-1">
+                  <Search className="h-4 w-4 text-teal-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={t(lang, "heroSearchPlaceholder")}
+                    className="pl-10 h-11 border-0 shadow-none focus-visible:ring-0 text-sm bg-transparent"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="h-11 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-xl px-6 shrink-0"
+                >
+                  {t(lang, "heroCtaStock")}
+                  <ArrowDown className="h-4 w-4 ml-1.5" />
+                </Button>
+              </form>
+
+              {/* Secondary Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
+                    `Hello ${profile.storeName}, I would like to verify medicine availability or share a prescription for counter pickup.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-emerald-300 bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100 font-semibold"
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2 text-emerald-600" />
+                    {t(lang, "heroCtaWhatsapp")}
+                  </Button>
+                </a>
+
+                <Button
+                  size="lg"
+                  variant="ghost"
+                  onClick={() => setInspectorOpen(true)}
+                  className="text-teal-800 hover:bg-teal-50 font-semibold"
+                >
+                  <ShieldCheck className="h-4 w-4 mr-1.5 text-teal-700" />
+                  {t(lang, "inspectorVerify")}
+                </Button>
+              </div>
+
+              {/* 3 Trust Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200/70">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span>{t(lang, "trustGenuine")}</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700">
+                  <UserCheck className="h-4 w-4 text-teal-600 shrink-0" />
+                  <span>{t(lang, "trustPharmacist")}</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700">
+                  <ShieldCheck className="h-4 w-4 text-teal-600 shrink-0" />
+                  <span>{t(lang, "trustPricing")}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Elevated Pharmacy Trust Showcase Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl border border-teal-200/80 bg-white shadow-xl shadow-teal-900/5 overflow-hidden">
+                {/* Card Header Visual */}
+                <div className="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-700 px-5 py-5 text-white space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge className="bg-white/20 hover:bg-white/20 text-white border-0 text-[11px] font-semibold">
+                      <CheckCircle2 className="h-3.5 w-3.5 mr-1 text-emerald-300" />
+                      {t(lang, "verifiedActive")}
+                    </Badge>
+                    <span className="text-[11px] font-mono text-teal-100">
+                      {profile.district}, UP
+                    </span>
+                  </div>
+                  <h2 className="text-lg sm:text-xl font-bold leading-snug">
+                    {lang === "hi" ? profile.storeNameHi : profile.storeName}
+                  </h2>
+                  <p className="text-xs text-teal-100 flex items-start gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-300" />
+                    <span>
+                      {lang === "hi" ? profile.addressLineHi : profile.addressLine},{" "}
+                      {profile.district} – {profile.pincode}
+                    </span>
+                  </p>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5 space-y-4">
+                  {/* Pharmacist On-Duty Spotlight */}
+                  <div className="flex items-center gap-3.5 rounded-2xl border border-slate-100 bg-slate-50/80 p-3">
+                    <div className="h-16 w-16 rounded-xl border-2 border-teal-200 overflow-hidden bg-teal-50 shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={profile.pharmacistPhotoUrl}
+                        alt={profile.pharmacistName}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide block">
+                        {t(lang, "onDutyVerified")}
+                      </span>
+                      <p className="font-bold text-slate-900 text-base truncate">
+                        {profile.pharmacistName}
+                      </p>
+                      <p className="text-xs text-slate-600">
+                        {profile.pharmacistQualification} •{" "}
+                        <span className="font-mono font-semibold text-teal-800">
+                          {profile.pharmacistUppcReg}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Verified Form 20 / 21 Mini Strip */}
+                  <div className="grid grid-cols-2 gap-2.5 text-xs">
+                    <div className="rounded-xl border border-slate-200/80 bg-white p-2.5">
+                      <span className="text-[10px] font-semibold uppercase text-slate-500 block">
+                        Form 20 Licence
+                      </span>
+                      <span className="font-mono font-bold text-teal-900 text-[11px] sm:text-xs">
+                        {profile.licenseForm20}
+                      </span>
+                    </div>
+                    <div className="rounded-xl border border-slate-200/80 bg-white p-2.5">
+                      <span className="text-[10px] font-semibold uppercase text-slate-500 block">
+                        Form 21 Licence
+                      </span>
+                      <span className="font-mono font-bold text-teal-900 text-[11px] sm:text-xs">
+                        {profile.licenseForm21}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Live 7-Day Stock Freshness Bar */}
+                  <div
+                    className={`rounded-xl border p-3 flex items-center justify-between gap-2 ${
+                      compliance.level === "compliant"
+                        ? "bg-emerald-50/80 border-emerald-200"
+                        : compliance.level === "warning"
+                        ? "bg-amber-50 border-amber-300"
+                        : "bg-red-50 border-red-300"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold text-slate-600 flex items-center gap-1">
+                        <CalendarClock className="h-3.5 w-3.5 text-teal-700 shrink-0" />
+                        {t(lang, "lastUpdated")}
+                      </p>
+                      <p className="text-xs font-bold text-slate-900 mt-0.5">
+                        {lastUpdatedFormatted}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      {compliance.level === "compliant" ? (
+                        <Badge className="bg-emerald-600 hover:bg-emerald-600 text-white text-[10px]">
+                          ≤ 7 Days OK
+                        </Badge>
+                      ) : (
+                        <Badge className="bg-amber-600 hover:bg-amber-600 text-white text-[10px]">
+                          <AlertTriangle className="h-3 w-3 mr-0.5" />
+                          Due Soon
+                        </Badge>
+                      )}
+                      <p className="text-[10px] text-slate-600 mt-0.5 font-medium">
+                        {compliance.daysRemaining}d {compliance.hoursRemaining}h left
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Live Inventory Summary Footer */}
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                    <div className="flex items-center gap-3">
+                      <span className="font-semibold text-slate-900">
+                        <strong className="text-teal-700">{stats.total}</strong> SKUs
+                      </span>
+                      <span className="text-emerald-700 font-semibold">
+                        <strong>{stats.inStock}</strong> {t(lang, "inStock")}
+                      </span>
+                      <span className="text-amber-700 font-medium">
+                        <strong>{stats.lowStock}</strong> {t(lang, "lowStock")}
+                      </span>
+                    </div>
+                    <Link
+                      href="/qr-standee"
+                      className="inline-flex items-center gap-1 text-teal-700 hover:text-teal-900 font-semibold"
+                    >
+                      <QrCode className="h-3.5 w-3.5" />
+                      Counter QR
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -280,157 +466,70 @@ export default function PublicCompliancePortalPage() {
       </section>
 
       {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-        {/* Mandatory Identity Cards: Drug Licence + Registered Pharmacist */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Store & Licence Card */}
-          <Card className="lg:col-span-7 border-slate-200/90 shadow-xs">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="text-base sm:text-lg flex items-center gap-2 text-slate-900">
-                  <FileBadge2 className="h-5 w-5 text-teal-700" />
-                  {t(lang, "storeDetailsTitle")}
-                </CardTitle>
-                <Badge variant="secondary" className="font-mono text-[11px] bg-teal-50 text-teal-900">
-                  UP FSDA
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
-                  <p className="text-[11px] font-medium text-slate-500 uppercase">
-                    {t(lang, "form20Label")}
-                  </p>
-                  <p className="font-mono font-bold text-sm text-teal-900 mt-0.5">
-                    {profile.licenseForm20}
-                  </p>
-                </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
-                  <p className="text-[11px] font-medium text-slate-500 uppercase">
-                    {t(lang, "form21Label")}
-                  </p>
-                  <p className="font-mono font-bold text-sm text-teal-900 mt-0.5">
-                    {profile.licenseForm21}
-                  </p>
-                </div>
-              </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        {/* =====================================================================
+            2. PATIENT CARE & SERVICES STRIP (WEBSITE RHYTHM)
+        ====================================================================== */}
+        <section className="space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                {t(lang, "servicesTitle")}
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">{t(lang, "servicesSubtitle")}</p>
+            </div>
+            <a
+              href="#credentials"
+              className="text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-900 inline-flex items-center gap-1"
+            >
+              View Official Licence & Credentials
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
 
-              {storeMode === "hospital" && profile.hospitalName && (
-                <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-3 flex items-center gap-2.5 text-sm">
-                  <Building2 className="h-4 w-4 text-teal-700 shrink-0" />
-                  <div>
-                    <span className="text-xs font-semibold uppercase text-teal-700 block">
-                      {t(lang, "hospitalAttachmentLabel")}
-                    </span>
-                    <span className="font-semibold text-teal-950">{profile.hospitalName}</span>
-                  </div>
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm pt-1">
-                <div>
-                  <p className="text-xs text-slate-500">{t(lang, "licenseHolder")}</p>
-                  <p className="font-semibold text-slate-900">{profile.licenseHolderName}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500">{t(lang, "operatingHours")}</p>
-                  <p className="font-medium text-slate-800">{profile.operatingHours}</p>
-                </div>
-                <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
-                    <Phone className="h-3.5 w-3.5 text-teal-700" />
-                    {profile.phone} • {profile.email}
-                  </span>
-                  <Link href="/qr-standee">
-                    <Button variant="outline" size="sm" className="h-8 text-xs">
-                      <QrCode className="h-3.5 w-3.5 mr-1.5 text-teal-700" />
-                      {t(lang, "navQrStandee")}
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Registered Pharmacist Card */}
-          <Card className="lg:col-span-5 border-slate-200/90 shadow-xs">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base sm:text-lg flex items-center gap-2 text-slate-900">
-                <UserCheck className="h-5 w-5 text-teal-700" />
-                {t(lang, "pharmacistTitle")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-start gap-4">
-                <div className="h-24 w-24 rounded-xl border-2 border-teal-200 overflow-hidden bg-teal-50 shrink-0 shadow-xs">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={profile.pharmacistPhotoUrl}
-                    alt={profile.pharmacistName}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="space-y-1.5 min-w-0">
-                  <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 text-[11px] font-medium">
-                    <CheckCircle2 className="h-3 w-3 mr-1" />
-                    {t(lang, "onDutyVerified")}
-                  </Badge>
-                  <h3 className="text-lg font-bold text-slate-900 leading-tight">
-                    {profile.pharmacistName}
-                  </h3>
-                  <p className="text-xs text-slate-600">
-                    {t(lang, "qualificationLabel")}: <strong>{profile.pharmacistQualification}</strong>
-                  </p>
-                  <div className="pt-1">
-                    <span className="text-[11px] text-slate-500 block">
-                      {t(lang, "uppcRegLabel")}
-                    </span>
-                    <span className="inline-block mt-0.5 rounded-md bg-teal-900 text-white font-mono text-xs font-semibold px-2.5 py-1">
-                      {profile.pharmacistUppcReg}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-2">
-                <Button
-                  size="sm"
-                  className="flex-1 bg-teal-700 hover:bg-teal-800 text-white text-xs"
-                  onClick={() => setInspectorOpen(true)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {careServices.map((srv) => {
+              const Icon = srv.icon;
+              return (
+                <div
+                  key={srv.title}
+                  className="rounded-2xl border border-slate-200/80 bg-white p-5 space-y-3 shadow-2xs hover:border-teal-200 hover:shadow-sm transition-all"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
-                  {t(lang, "inspectorVerify")}
-                </Button>
-                <a
-                  href={`https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
-                    `Hello ${profile.storeName}, I would like to verify medicine availability / share a prescription.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1"
-                >
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="w-full border-emerald-300 text-emerald-800 hover:bg-emerald-50 text-xs"
+                  <div
+                    className={`h-11 w-11 rounded-xl flex items-center justify-center ${srv.accent}`}
                   >
-                    <MessageCircle className="h-3.5 w-3.5 mr-1.5 text-emerald-600" />
-                    WhatsApp Pharmacy
-                  </Button>
-                </a>
-              </div>
-            </CardContent>
-          </Card>
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-slate-900 text-sm sm:text-base">
+                      {srv.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{srv.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </section>
 
-        {/* Public Medicine Stock & Pricing Directory */}
-        <section className="space-y-4">
-          <Card className="border-slate-200/90 shadow-xs">
-            <CardHeader className="pb-4 space-y-4">
+        {/* =====================================================================
+            3. LIVE PUBLIC MEDICINE STOCK & PRICING DIRECTORY (UP FSDA CORE)
+        ====================================================================== */}
+        <section id="live-stock" className="scroll-mt-20 space-y-4">
+          <Card className="border-slate-200/90 shadow-xs overflow-hidden">
+            <CardHeader className="pb-4 space-y-4 bg-white">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div>
-                  <CardTitle className="text-lg sm:text-xl text-slate-900">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Badge className="bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-50 text-[11px]">
+                      <Pill className="h-3 w-3 mr-1" />
+                      Live Weekly Stock
+                    </Badge>
+                    <span className="text-xs text-slate-500">
+                      {stats.total} Published SKUs
+                    </span>
+                  </div>
+                  <CardTitle className="text-lg sm:text-2xl text-slate-900">
                     {t(lang, "inventoryTitle")}
                   </CardTitle>
                   <CardDescription className="mt-1">
@@ -440,7 +539,7 @@ export default function PublicCompliancePortalPage() {
                   </CardDescription>
                 </div>
 
-                {/* Inline Mode Switcher for easy client demo */}
+                {/* Inline Mode Switcher */}
                 <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-1 self-start">
                   <button
                     type="button"
@@ -479,7 +578,10 @@ export default function PublicCompliancePortalPage() {
                   />
                 </div>
                 <div className="md:col-span-3">
-                  <Select value={selectedCategory} onValueChange={(v) => setSelectedCategory(v ?? "all")}>
+                  <Select
+                    value={selectedCategory}
+                    onValueChange={(v) => setSelectedCategory(v ?? "all")}
+                  >
                     <SelectTrigger className="bg-white w-full">
                       <SelectValue placeholder={t(lang, "allCategories")} />
                     </SelectTrigger>
@@ -494,7 +596,10 @@ export default function PublicCompliancePortalPage() {
                   </Select>
                 </div>
                 <div className="md:col-span-3">
-                  <Select value={selectedStatus} onValueChange={(v) => setSelectedStatus(v ?? "all")}>
+                  <Select
+                    value={selectedStatus}
+                    onValueChange={(v) => setSelectedStatus(v ?? "all")}
+                  >
                     <SelectTrigger className="bg-white w-full">
                       <SelectValue placeholder={t(lang, "allStatus")} />
                     </SelectTrigger>
@@ -638,7 +743,9 @@ export default function PublicCompliancePortalPage() {
                                 </TableCell>
                               </>
                             )}
-                            <TableCell>{renderStatusBadge(med.stockStatus, med.stockQty)}</TableCell>
+                            <TableCell>
+                              {renderStatusBadge(med.stockStatus, med.stockQty)}
+                            </TableCell>
                             <TableCell className="text-right">
                               <a
                                 href={`https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
@@ -665,7 +772,7 @@ export default function PublicCompliancePortalPage() {
                 </Table>
               </div>
 
-              {/* Mobile Card View (Optimized for Counter QR Scan on Phones) */}
+              {/* Mobile Card View */}
               <div className="md:hidden divide-y divide-slate-100 border-t border-slate-100">
                 {filteredMedicines.length === 0 ? (
                   <p className="text-center py-8 text-sm text-slate-500 px-4">
@@ -759,9 +866,211 @@ export default function PublicCompliancePortalPage() {
           </Card>
         </section>
 
-        {/* Subtle Pitch Banner to Growth Suite */}
+        {/* =====================================================================
+            4. OFFICIAL UP FSDA LICENCE & PHARMACIST CREDENTIALS SECTION
+        ====================================================================== */}
+        <section id="credentials" className="scroll-mt-20 space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div className="space-y-1 max-w-2xl">
+              <Badge
+                variant="outline"
+                className="border-teal-200 bg-teal-50 text-teal-800 text-xs"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 mr-1" />
+                {t(lang, "transparencySectionBadge")}
+              </Badge>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                {t(lang, "transparencySectionTitle")}
+              </h2>
+              <p className="text-sm text-slate-600">{t(lang, "transparencySectionDesc")}</p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => setInspectorOpen(true)}
+              className="border-teal-200 bg-white text-teal-900 hover:bg-teal-50 self-start"
+            >
+              <ShieldCheck className="h-4 w-4 mr-1.5 text-teal-700" />
+              {t(lang, "inspectorVerify")}
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Store & Licence Card */}
+            <Card className="lg:col-span-7 border-slate-200/90 shadow-xs">
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="text-base sm:text-lg flex items-center gap-2 text-slate-900">
+                    <FileBadge2 className="h-5 w-5 text-teal-700" />
+                    {t(lang, "storeDetailsTitle")}
+                  </CardTitle>
+                  <Badge
+                    variant="secondary"
+                    className="font-mono text-[11px] bg-teal-50 text-teal-900"
+                  >
+                    Valid Upto {profile.licenseValidUpto}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
+                    <p className="text-[11px] font-medium text-slate-500 uppercase">
+                      {t(lang, "form20Label")}
+                    </p>
+                    <p className="font-mono font-bold text-sm text-teal-900 mt-0.5">
+                      {profile.licenseForm20}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
+                    <p className="text-[11px] font-medium text-slate-500 uppercase">
+                      {t(lang, "form21Label")}
+                    </p>
+                    <p className="font-mono font-bold text-sm text-teal-900 mt-0.5">
+                      {profile.licenseForm21}
+                    </p>
+                  </div>
+                </div>
+
+                {storeMode === "hospital" && profile.hospitalName && (
+                  <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-3 flex items-center gap-2.5 text-sm">
+                    <Building2 className="h-4 w-4 text-teal-700 shrink-0" />
+                    <div>
+                      <span className="text-xs font-semibold uppercase text-teal-700 block">
+                        {t(lang, "hospitalAttachmentLabel")}
+                      </span>
+                      <span className="font-semibold text-teal-950">{profile.hospitalName}</span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm pt-1">
+                  <div>
+                    <p className="text-xs text-slate-500">{t(lang, "licenseHolder")}</p>
+                    <p className="font-semibold text-slate-900">{profile.licenseHolderName}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500">{t(lang, "operatingHours")}</p>
+                    <p className="font-medium text-slate-800">{profile.operatingHours}</p>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <p className="text-xs text-slate-500">{t(lang, "registeredPremises")}</p>
+                    <p className="font-medium text-slate-800">
+                      {lang === "hi" ? profile.addressLineHi : profile.addressLine},{" "}
+                      {profile.district}, {profile.state} – {profile.pincode}
+                    </p>
+                  </div>
+                  <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
+                      <Phone className="h-3.5 w-3.5 text-teal-700" />
+                      {profile.phone} • {profile.email}
+                    </span>
+                    <Link href="/qr-standee">
+                      <Button variant="outline" size="sm" className="h-8 text-xs">
+                        <QrCode className="h-3.5 w-3.5 mr-1.5 text-teal-700" />
+                        {t(lang, "navQrStandee")}
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Registered Pharmacist Card */}
+            <Card className="lg:col-span-5 border-slate-200/90 shadow-xs flex flex-col justify-between">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base sm:text-lg flex items-center gap-2 text-slate-900">
+                  <UserCheck className="h-5 w-5 text-teal-700" />
+                  {t(lang, "pharmacistTitle")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-start gap-4">
+                  <div className="h-24 w-24 rounded-xl border-2 border-teal-200 overflow-hidden bg-teal-50 shrink-0 shadow-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={profile.pharmacistPhotoUrl}
+                      alt={profile.pharmacistName}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="space-y-1.5 min-w-0">
+                    <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 text-[11px] font-medium">
+                      <CheckCircle2 className="h-3 w-3 mr-1" />
+                      {t(lang, "onDutyVerified")}
+                    </Badge>
+                    <h3 className="text-lg font-bold text-slate-900 leading-tight">
+                      {profile.pharmacistName}
+                    </h3>
+                    <p className="text-xs text-slate-600">
+                      {t(lang, "qualificationLabel")}:{" "}
+                      <strong>{profile.pharmacistQualification}</strong>
+                    </p>
+                    <div className="pt-1">
+                      <span className="text-[11px] text-slate-500 block">
+                        {t(lang, "uppcRegLabel")}
+                      </span>
+                      <span className="inline-block mt-0.5 rounded-md bg-teal-900 text-white font-mono text-xs font-semibold px-2.5 py-1">
+                        {profile.pharmacistUppcReg}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Compact KPI Row */}
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+                  <div className="rounded-lg bg-slate-50 p-2">
+                    <p className="text-[10px] text-slate-500 uppercase">SKUs</p>
+                    <p className="font-bold text-sm text-slate-900">{stats.total}</p>
+                  </div>
+                  <div className="rounded-lg bg-emerald-50/70 p-2">
+                    <p className="text-[10px] text-emerald-700 uppercase">In Stock</p>
+                    <p className="font-bold text-sm text-emerald-800">{stats.inStock}</p>
+                  </div>
+                  <div className="rounded-lg bg-amber-50/70 p-2">
+                    <p className="text-[10px] text-amber-700 uppercase">Valid Upto</p>
+                    <p className="font-bold text-xs font-mono text-slate-900 whitespace-nowrap mt-0.5">
+                      {profile.licenseValidUpto}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    size="sm"
+                    className="flex-1 bg-teal-700 hover:bg-teal-800 text-white text-xs"
+                    onClick={() => setInspectorOpen(true)}
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
+                    {t(lang, "inspectorVerify")}
+                  </Button>
+                  <a
+                    href={`https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
+                      `Hello ${profile.storeName}, I would like to verify medicine availability / share a prescription.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full border-emerald-300 text-emerald-800 hover:bg-emerald-50 text-xs"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 mr-1.5 text-emerald-600" />
+                      {t(lang, "heroCtaWhatsapp")}
+                    </Button>
+                  </a>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            5. GROWTH SUITE PITCH BANNER
+        ====================================================================== */}
         <section>
-          <div className="rounded-2xl bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-6 sm:p-7 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm">
+          <div className="rounded-2xl bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-5 shadow-md">
             <div className="space-y-1.5 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-200">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -771,7 +1080,7 @@ export default function PublicCompliancePortalPage() {
                 Eliminate manual weekly CSV uploads with Auto-Synced POS Billing, WhatsApp Digital Bills & Loyalty Points
               </h2>
               <p className="text-sm text-teal-100">
-                See how this UP FSDA portal scales into a complete Pharmacy OS with automated chronic refill reminders and WhatsApp prescription pickup.
+                See how this compliance website scales into a complete Pharmacy OS with automated chronic refill reminders and WhatsApp prescription pickup.
               </p>
             </div>
             <Link href="/more-features" className="shrink-0">

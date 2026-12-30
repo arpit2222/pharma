@@ -60,7 +60,7 @@ export default function QrStandeePage() {
         <div>
           <Badge className="bg-teal-100 text-teal-900 hover:bg-teal-100 mb-2">
             <QrCode className="h-3.5 w-3.5 mr-1" />
-            Mandatory Billing Counter Display
+            {t(lang, "standeeBadge")}
           </Badge>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
             {t(lang, "standeeTitle")}
@@ -70,7 +70,7 @@ export default function QrStandeePage() {
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={handleDownloadQr} disabled={!qrDataUrl}>
             <Download className="h-4 w-4 mr-1.5" />
-            Download QR PNG
+            {t(lang, "downloadQrPng")}
           </Button>
           <Button
             className="bg-teal-700 hover:bg-teal-800 text-white"
@@ -86,15 +86,13 @@ export default function QrStandeePage() {
         {/* Settings Sidebar (Hidden on Print) */}
         <Card className="lg:col-span-4 print:hidden">
           <CardHeader>
-            <CardTitle className="text-base">Standee Settings</CardTitle>
-            <CardDescription>
-              Customize the public URL encoded in the counter QR code before printing.
-            </CardDescription>
+            <CardTitle className="text-base">{t(lang, "standeeSettings")}</CardTitle>
+            <CardDescription>{t(lang, "standeeSettingsDesc")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="portal-url" className="text-xs font-semibold">
-                Public Pharmacy Website URL
+                {t(lang, "standeeUrlLabel")}
               </Label>
               <Input
                 id="portal-url"

@@ -102,21 +102,25 @@ export function InspectorVerifyDialog({
           <div className="rounded-lg border bg-slate-50 p-3 space-y-1.5">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase">
               <Building2 className="h-3.5 w-3.5 text-teal-700" />
-              Store & Licence
+              {t(lang, "inspectorStoreLicence")}
             </div>
-            <p className="font-semibold text-slate-900">{profile.storeName}</p>
-            <p className="text-xs text-slate-600">{profile.addressLine}, {profile.district} – {profile.pincode}</p>
+            <p className="font-semibold text-slate-900">
+              {lang === "hi" ? profile.storeNameHi : profile.storeName}
+            </p>
+            <p className="text-xs text-slate-600">
+              {lang === "hi" ? profile.addressLineHi : profile.addressLine}, {profile.district} – {profile.pincode}
+            </p>
             <div className="pt-1 space-y-0.5 text-xs font-mono">
               <p>Form 20: <strong>{profile.licenseForm20}</strong></p>
               <p>Form 21: <strong>{profile.licenseForm21}</strong></p>
-              <p>Valid Upto: <strong>{profile.licenseValidUpto}</strong></p>
+              <p>{t(lang, "validUpto")}: <strong>{profile.licenseValidUpto}</strong></p>
             </div>
           </div>
 
           <div className="rounded-lg border bg-slate-50 p-3 space-y-1.5">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase">
               <UserCheck className="h-3.5 w-3.5 text-teal-700" />
-              Pharmacist & Inventory
+              {t(lang, "inspectorPharmacistInventory")}
             </div>
             <p className="font-semibold text-slate-900">
               {profile.pharmacistName} ({profile.pharmacistQualification})
@@ -125,17 +129,17 @@ export function InspectorVerifyDialog({
               UPPC Reg: <strong>{profile.pharmacistUppcReg}</strong>
             </p>
             <p className="text-xs text-slate-600">
-              Licence Holder: {profile.licenseHolderName}
+              {t(lang, "licenseHolder")}: {profile.licenseHolderName}
             </p>
             <div className="pt-1 flex flex-wrap gap-1.5">
               <Badge variant="secondary" className="text-xs">
-                Total SKUs: {medicines.length}
+                {t(lang, "inspectorTotalSkus")}: {medicines.length}
               </Badge>
               <Badge className="bg-emerald-600 text-white text-xs">
-                In Stock: {inStockCount}
+                {t(lang, "inStock")}: {inStockCount}
               </Badge>
               <Badge variant="outline" className="text-amber-700 border-amber-300 text-xs">
-                Low: {lowStockCount}
+                {t(lang, "lowStock")}: {lowStockCount}
               </Badge>
             </div>
           </div>
@@ -144,10 +148,10 @@ export function InspectorVerifyDialog({
         {/* Checklist */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
           {[
-            "Form 20 & 21 Public",
-            "UPPC Pharmacist Photo",
-            "Weekly Stock Log",
-            storeMode === "hospital" ? "PTR / PTC Disclosed" : "Counter QR Active",
+            t(lang, "checkForm2021"),
+            t(lang, "checkUppcPhoto"),
+            t(lang, "checkWeeklyLog"),
+            storeMode === "hospital" ? t(lang, "checkPtrPtc") : t(lang, "checkCounterQr"),
           ].map((item) => (
             <div
               key={item}
@@ -198,7 +202,7 @@ export function InspectorVerifyDialog({
 
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
-            Close
+            {t(lang, "inspectorClose")}
           </Button>
           <Button
             size="sm"

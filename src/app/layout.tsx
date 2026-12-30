@@ -16,9 +16,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Arogya Care Pharmacy — UP FSDA Compliance & Transparency Portal",
+  title: "Arogya Care Pharmacy — Licensed Pharmacy & Live Stock Transparency",
   description:
-    "UP FSDA Circular FSDA/OC/2026-27/3208 compliant public pharmacy website displaying Form 20/21 drug licence, registered UPPC pharmacist, weekly medicine stock, and hospital PTR/PTC transparency.",
+    "UP FSDA Circular FSDA/OC/2026-27/3208 compliant pharmacy website featuring live weekly medicine availability, Form 20/21 drug licences, registered UPPC pharmacist verification, and transparent PTR/PTC pricing.",
+  openGraph: {
+    title: "Arogya Care Pharmacy — Live Medicine Stock & Compliance Portal",
+    description:
+      "Check live weekly medicine stock, verify Form 20/21 drug licences & UPPC pharmacist credentials, or reserve prescriptions via WhatsApp.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

@@ -120,6 +120,15 @@ export default function PublicCompliancePortalPage() {
     return { total: medicines.length, inStock, lowStock, outOfStock };
   }, [medicines]);
 
+  const saltCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const m of medicines) {
+      const key = m.genericName.trim().toLowerCase();
+      map.set(key, (map.get(key) ?? 0) + 1);
+    }
+    return map;
+  }, [medicines]);
+
   const lastUpdatedFormatted = new Date(profile.lastStockUpdatedAt).toLocaleString("en-IN", {
     day: "2-digit",
     month: "short",
@@ -385,7 +394,7 @@ export default function PublicCompliancePortalPage() {
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
                     <div className="rounded-xl border border-slate-200/80 bg-white p-2.5">
                       <span className="text-[10px] font-semibold uppercase text-slate-500 block">
-                        Form 20 Licence
+                        {t(lang, "form20Short")}
                       </span>
                       <span className="font-mono font-bold text-teal-900 text-[11px] sm:text-xs">
                         {profile.licenseForm20}
@@ -393,7 +402,7 @@ export default function PublicCompliancePortalPage() {
                     </div>
                     <div className="rounded-xl border border-slate-200/80 bg-white p-2.5">
                       <span className="text-[10px] font-semibold uppercase text-slate-500 block">
-                        Form 21 Licence
+                        {t(lang, "form21Short")}
                       </span>
                       <span className="font-mono font-bold text-teal-900 text-[11px] sm:text-xs">
                         {profile.licenseForm21}
@@ -432,7 +441,7 @@ export default function PublicCompliancePortalPage() {
                         </Badge>
                       )}
                       <p className="text-[10px] text-slate-600 mt-0.5 font-medium">
-                        {compliance.daysRemaining}d {compliance.hoursRemaining}h left
+                        {compliance.daysRemaining}d {compliance.hoursRemaining}h {t(lang, "leftCycle")}
                       </p>
                     </div>
                   </div>
@@ -455,7 +464,7 @@ export default function PublicCompliancePortalPage() {
                       className="inline-flex items-center gap-1 text-teal-700 hover:text-teal-900 font-semibold"
                     >
                       <QrCode className="h-3.5 w-3.5" />
-                      Counter QR
+                      {t(lang, "counterQrShort")}
                     </Link>
                   </div>
                 </div>
@@ -482,7 +491,7 @@ export default function PublicCompliancePortalPage() {
               href="#credentials"
               className="text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-900 inline-flex items-center gap-1"
             >
-              View Official Licence & Credentials
+              {t(lang, "viewCredentialsLink")}
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -523,10 +532,10 @@ export default function PublicCompliancePortalPage() {
                   <div className="flex items-center gap-2 mb-1">
                     <Badge className="bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-50 text-[11px]">
                       <Pill className="h-3 w-3 mr-1" />
-                      Live Weekly Stock
+                      {t(lang, "liveWeeklyStock")}
                     </Badge>
                     <span className="text-xs text-slate-500">
-                      {stats.total} Published SKUs
+                      {stats.total} {t(lang, "publishedSkus")}
                     </span>
                   </div>
                   <CardTitle className="text-lg sm:text-2xl text-slate-900">
@@ -615,7 +624,7 @@ export default function PublicCompliancePortalPage() {
 
               {/* Quick Filter Chips */}
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs text-slate-500 mr-1">Quick filter:</span>
+                <span className="text-xs text-slate-500 mr-1">{t(lang, "quickFilterLabel")}</span>
                 {quickChips.map((chip) => (
                   <button
                     key={chip}
@@ -640,7 +649,7 @@ export default function PublicCompliancePortalPage() {
                     }}
                     className="text-xs text-teal-700 font-medium underline ml-2"
                   >
-                    Clear filters
+                    {t(lang, "clearFilters")}
                   </button>
                 )}
               </div>
@@ -649,7 +658,7 @@ export default function PublicCompliancePortalPage() {
             <CardContent className="p-0">
               {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto border-t border-slate-100">
-                <Table className="[&_th]:px-2.5 [&_td]:px-2.5">
+                <Table className="[&_th]:px-2 [&_td]:px-2 text-xs">
                   <TableHeader className="bg-slate-50/90">
                     <TableRow>
                       <TableHead className="font-semibold text-slate-700">
@@ -659,10 +668,7 @@ export default function PublicCompliancePortalPage() {
                         {t(lang, "colManufacturer")}
                       </TableHead>
                       <TableHead className="font-semibold text-slate-700">
-                        {t(lang, "colPackSchedule")}
-                      </TableHead>
-                      <TableHead className="font-semibold text-slate-700">
-                        {t(lang, "colBatchExpiry")}
+                        {t(lang, "colPackSchedule")} / {t(lang, "colBatchExpiry")}
                       </TableHead>
                       <TableHead className="text-right font-semibold text-slate-700">
                         {t(lang, "colMrp")}
@@ -692,7 +698,7 @@ export default function PublicCompliancePortalPage() {
                     {filteredMedicines.length === 0 ? (
                       <TableRow>
                         <TableCell
-                          colSpan={storeMode === "hospital" ? 10 : 7}
+                          colSpan={storeMode === "hospital" ? 9 : 6}
                           className="text-center py-10 text-slate-500"
                         >
                           {t(lang, "noMedicinesFound")}
@@ -703,40 +709,50 @@ export default function PublicCompliancePortalPage() {
                         const savingsAmt = Math.max(0, med.mrp - med.ptc);
                         const savingsPct =
                           med.mrp > 0 ? Math.round((savingsAmt / med.mrp) * 100) : 0;
+                        const hasSaltAlt =
+                          (saltCounts.get(med.genericName.trim().toLowerCase()) ?? 0) > 1;
                         return (
                           <TableRow key={med.id} className="hover:bg-slate-50/70">
-                            <TableCell>
-                              <p className="font-semibold text-slate-900 text-sm">
+                            <TableCell className="max-w-[240px]">
+                              <p className="font-semibold text-slate-900 text-sm truncate">
                                 {med.brandName}
                               </p>
-                              <p className="text-xs text-slate-500">{med.genericName}</p>
+                              <p className="text-xs text-slate-500 truncate">{med.genericName}</p>
+                              {hasSaltAlt && (
+                                <button
+                                  type="button"
+                                  onClick={() => setSearchQuery(med.genericName)}
+                                  className="mt-1 inline-flex items-center text-[10px] font-semibold text-teal-700 hover:text-teal-900 underline underline-offset-2"
+                                >
+                                  {t(lang, "compareSalt")}
+                                </button>
+                              )}
                             </TableCell>
-                            <TableCell className="text-xs text-slate-700">
-                              <p className="font-medium">{med.manufacturer}</p>
-                              <p className="text-slate-400">{med.category}</p>
+                            <TableCell className="text-xs text-slate-700 max-w-[165px]">
+                              <p className="font-medium truncate">{med.manufacturer}</p>
+                              <p className="text-slate-400 truncate">{med.category}</p>
                             </TableCell>
                             <TableCell>
-                              <div className="space-y-1">
-                                <p className="text-xs text-slate-700">{med.packSize}</p>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="text-xs text-slate-700">{med.packSize}</span>
                                 {getScheduleBadge(med.schedule)}
                               </div>
+                              <p className="font-mono text-[11px] text-slate-400 mt-0.5">
+                                {med.batchNumber} • Exp {med.expiryDate}
+                              </p>
                             </TableCell>
-                            <TableCell className="font-mono text-xs text-slate-600">
-                              <p>{med.batchNumber}</p>
-                              <p className="text-slate-400">Exp: {med.expiryDate}</p>
-                            </TableCell>
-                            <TableCell className="text-right font-mono text-sm font-medium text-slate-800">
+                            <TableCell className="text-right font-mono text-xs sm:text-sm font-medium text-slate-800 whitespace-nowrap">
                               {formatINR(med.mrp)}
                             </TableCell>
                             {storeMode === "hospital" && (
                               <>
-                                <TableCell className="text-right font-mono text-sm text-teal-900 bg-teal-50/30">
+                                <TableCell className="text-right font-mono text-xs sm:text-sm text-teal-900 bg-teal-50/30 whitespace-nowrap">
                                   {formatINR(med.ptr)}
                                 </TableCell>
-                                <TableCell className="text-right font-mono text-sm font-bold text-teal-950 bg-teal-50/30">
+                                <TableCell className="text-right font-mono text-xs sm:text-sm font-bold text-teal-950 bg-teal-50/30 whitespace-nowrap">
                                   {formatINR(med.ptc)}
                                 </TableCell>
-                                <TableCell className="text-right bg-emerald-50/20">
+                                <TableCell className="text-right bg-emerald-50/20 whitespace-nowrap">
                                   <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100 font-mono text-[11px]">
                                     -{savingsPct}%
                                   </Badge>
@@ -1067,7 +1083,53 @@ export default function PublicCompliancePortalPage() {
         </section>
 
         {/* =====================================================================
-            5. GROWTH SUITE PITCH BANNER
+            5. VISIT OUR PHARMACY COUNTER (LOCAL BUSINESS WEBSITE CARD)
+        ====================================================================== */}
+        <section>
+          <Card className="border-slate-200/90 bg-white shadow-xs">
+            <CardContent className="p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-teal-800">
+                  <MapPin className="h-4 w-4 text-teal-600" />
+                  <span>{profile.district}, {profile.state} – {profile.pincode}</span>
+                  <span className="text-slate-300">•</span>
+                  <span className="text-emerald-700">{profile.operatingHours}</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  {t(lang, "visitTitle")}
+                </h2>
+                <p className="text-sm text-slate-600">{t(lang, "visitSubtitle")}</p>
+                <p className="text-xs text-slate-500 pt-1">
+                  {lang === "hi" ? profile.addressLineHi : profile.addressLine}, {profile.district}, {profile.state} – {profile.pincode}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5 shrink-0">
+                <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
+                  <Button variant="outline" className="border-slate-300 text-slate-800">
+                    <Phone className="h-4 w-4 mr-1.5 text-teal-700" />
+                    {t(lang, "callPharmacy")}
+                  </Button>
+                </a>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    `${profile.storeName}, ${profile.addressLine}, ${profile.district}, ${profile.state} ${profile.pincode}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button className="bg-teal-700 hover:bg-teal-800 text-white">
+                    <MapPin className="h-4 w-4 mr-1.5" />
+                    {t(lang, "getDirections")}
+                  </Button>
+                </a>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* =====================================================================
+            6. GROWTH SUITE PITCH BANNER
         ====================================================================== */}
         <section>
           <div className="rounded-2xl bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-5 shadow-md">

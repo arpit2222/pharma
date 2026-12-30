@@ -26,9 +26,9 @@ import { Input } from "@/components/ui/input";
 import { usePharmacy } from "@/context/pharmacy-context";
 import { t } from "@/lib/i18n";
 
-export type HeroThemeMode = "clinical" | "wellness" | "bento";
+export type HeroThemeMode = "wellness" | "bento" | "clinical";
 
-const HERO_THEME_STORAGE_KEY = "pharma_hero_theme_mode_v1";
+const HERO_THEME_STORAGE_KEY = "pharma_hero_theme_mode_v2";
 
 interface HeroShowcaseProps {
   searchQuery: string;
@@ -48,7 +48,7 @@ export function HeroShowcase({
   stats,
 }: HeroShowcaseProps) {
   const { profile, storeMode, lang, compliance } = usePharmacy();
-  const [heroMode, setHeroMode] = useState<HeroThemeMode>("clinical");
+  const [heroMode, setHeroMode] = useState<HeroThemeMode>("wellness");
 
   useEffect(() => {
     try {
@@ -75,9 +75,9 @@ export function HeroShowcase({
   )}`;
 
   const themeOptions: { id: HeroThemeMode; label: string; hint: string }[] = [
-    { id: "clinical", label: "1. Clinical Care", hint: "Mint & Emerald" },
-    { id: "wellness", label: "2. Modern Wellness", hint: "Aqua Glass & Studio" },
-    { id: "bento", label: "3. Bold Bento", hint: "Forest & Gold" },
+    { id: "wellness", label: "1. Modern Wellness", hint: "Primary • Aqua Studio" },
+    { id: "bento", label: "2. Bold Bento", hint: "Forest & Gold" },
+    { id: "clinical", label: "3. Executive Glass", hint: "Live Price & Rx UI" },
   ];
 
   return (
@@ -204,72 +204,84 @@ export function HeroShowcase({
                 </form>
               </div>
 
-              {/* Right: Soft Circular Botanical Visual + Floating "Upload Prescription" Card */}
+              {/* Right: Sleek Executive Glass UI — Live Stock Preview + Prescription Dropzone (Zero Cartoon Avatars) */}
               <div className="lg:col-span-5 relative flex justify-center">
-                <div className="relative w-full max-w-md">
-                  {/* Soft Sage Botanical Circle Backdrop */}
-                  <div className="relative rounded-[2.25rem] bg-gradient-to-b from-[#d8f3e5] to-[#e9f8f0] p-6 pb-8 border border-emerald-200/80 shadow-xl shadow-emerald-950/5">
-                    {/* Top Verified Pill */}
-                    <div className="flex items-center justify-between gap-2 mb-5">
-                      <Badge className="bg-emerald-800 text-white hover:bg-emerald-800 text-[11px] rounded-full px-3">
-                        <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-300" />
-                        {t(lang, "verifiedActive")}
-                      </Badge>
-                      <span className="text-[11px] font-mono font-semibold text-emerald-900 bg-white/80 px-2.5 py-0.5 rounded-full">
-                        {stats.inStock}/{stats.total} {t(lang, "inStock")}
+                <div className="relative w-full max-w-md rounded-3xl bg-white/95 backdrop-blur border border-emerald-200/80 shadow-[0_24px_56px_-18px_rgba(6,78,59,0.18)] overflow-hidden">
+                  {/* Sleek Header */}
+                  <div className="bg-slate-950 text-white px-5 py-4 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold tracking-wide truncate">
+                          Live Counter Inventory
+                        </p>
+                        <p className="text-[10px] text-slate-400 font-mono truncate">
+                          DL: {profile.licenseForm20}
+                        </p>
+                      </div>
+                    </div>
+                    <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 text-[10px] font-mono">
+                      ≤ 7d Verified
+                    </Badge>
+                  </div>
+
+                  {/* Live Medicine Price Ticker Preview */}
+                  <div className="p-5 space-y-3">
+                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      <span>Sample Live Counter Prices</span>
+                      <span className="text-emerald-700 font-mono">
+                        {stats.inStock}/{stats.total} In Stock
                       </span>
                     </div>
 
-                    {/* Center Pharmacist Visual inside Soft Circle */}
-                    <div className="flex flex-col items-center text-center space-y-3">
-                      <div className="relative">
-                        <div className="h-36 w-36 rounded-full border-4 border-white shadow-lg overflow-hidden bg-teal-50">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={profile.pharmacistPhotoUrl}
-                            alt={profile.pharmacistName}
-                            className="h-full w-full object-cover"
-                          />
+                    <div className="space-y-2">
+                      {[
+                        { name: "Dolo 650 Tablet", salt: "Paracetamol 650mg", mrp: "₹33.75", ptc: "₹30.00", save: "-11%" },
+                        { name: "Telma 40 Tablet", salt: "Telmisartan 40mg", mrp: "₹242.00", ptc: "₹215.00", save: "-11%" },
+                        { name: "Monocef 1g Inj.", salt: "Ceftriaxone 1000mg", mrp: "₹68.50", ptc: "₹52.00", save: "-24%" },
+                      ].map((row) => (
+                        <div
+                          key={row.name}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/90 px-3.5 py-2.5"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-900 truncate">{row.name}</p>
+                            <p className="text-[11px] text-slate-500 truncate">{row.salt}</p>
+                          </div>
+                          <div className="text-right shrink-0 flex items-center gap-2">
+                            <div>
+                              <p className="text-xs font-mono font-bold text-slate-900">{row.ptc}</p>
+                              <p className="text-[10px] font-mono text-slate-400 line-through">{row.mrp}</p>
+                            </div>
+                            <span className="rounded-md bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold px-1.5 py-0.5">
+                              {row.save}
+                            </span>
+                          </div>
                         </div>
-                        <span className="absolute -bottom-1 right-1 h-8 w-8 rounded-full bg-emerald-600 text-white border-2 border-white flex items-center justify-center shadow-sm">
-                          <ShieldCheck className="h-4 w-4" />
-                        </span>
-                      </div>
-                      <div>
-                        <p className="font-bold text-slate-900 text-lg leading-tight">
-                          {profile.pharmacistName}
-                        </p>
-                        <p className="text-xs text-emerald-900 font-medium">
-                          {profile.pharmacistQualification} •{" "}
-                          <span className="font-mono font-bold">{profile.pharmacistUppcReg}</span>
-                        </p>
-                        <p className="text-[11px] text-slate-600 mt-1">
-                          Form 20: <span className="font-mono font-semibold">{profile.licenseForm20}</span>
-                        </p>
-                      </div>
+                      ))}
                     </div>
 
-                    {/* Floating "WhatsApp / Upload Prescription" Action Card (HealixPharma signature) */}
-                    <div className="mt-6 rounded-2xl bg-white p-4 shadow-lg border border-emerald-100 flex items-center justify-between gap-3">
+                    {/* Sleek WhatsApp Rx Action Bar */}
+                    <div className="rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-900 p-3.5 text-white flex items-center justify-between gap-3 mt-2">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-10 w-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                          <Upload className="h-5 w-5" />
+                        <div className="h-9 w-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                          <Upload className="h-4 w-4 text-emerald-300" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-bold text-slate-900 text-xs sm:text-sm truncate">
-                            Send Prescription on WhatsApp
+                          <p className="font-bold text-xs truncate">
+                            WhatsApp Prescription Reserve
                           </p>
-                          <p className="text-[11px] text-slate-500 truncate">
-                            Pharmacist review • Zero-wait pickup
+                          <p className="text-[10px] text-emerald-200 truncate">
+                            Reviewed by {profile.pharmacistName} ({profile.pharmacistUppcReg})
                           </p>
                         </div>
                       </div>
                       <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                         <Button
                           size="sm"
-                          className="rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-4 shrink-0"
+                          className="rounded-full bg-white text-emerald-950 hover:bg-emerald-50 text-xs font-bold px-3.5 h-8 shrink-0"
                         >
-                          Send
+                          Send Rx
                         </Button>
                       </a>
                     </div>

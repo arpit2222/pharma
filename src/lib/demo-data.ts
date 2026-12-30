@@ -1,22 +1,18 @@
 import { ComplianceAuditLog, MedicineItem, PharmacyProfile } from "./types";
 
-// Clean professional pharmacist SVG avatar embedded as data URI so it always loads offline/online
+// Clean executive clinical monogram avatar (zero cartoonish illustration, crisp on all displays)
 const PHARMACIST_AVATAR_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
     <defs>
       <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#e6f7f5"/>
-        <stop offset="100%" stop-color="#ccf0eb"/>
+        <stop offset="0%" stop-color="#0f766e"/>
+        <stop offset="100%" stop-color="#064e3b"/>
       </linearGradient>
     </defs>
-    <rect width="160" height="160" rx="16" fill="url(#bg)"/>
-    <circle cx="80" cy="56" r="26" fill="#0f766e" opacity="0.18"/>
-    <circle cx="80" cy="54" r="23" fill="#d9a074"/>
-    <path d="M56 50c2-18 14-26 24-26s22 8 24 26c-4-10-12-14-24-14s-20 4-24 14z" fill="#1e293b"/>
-    <path d="M34 150c4-32 22-48 46-48s42 16 46 48z" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
-    <path d="M64 104l16 20 16-20" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="96" y="122" width="18" height="12" rx="2" fill="#0d9488"/>
-    <path d="M105 125v6M102 128h6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <rect width="160" height="160" rx="28" fill="url(#bg)"/>
+    <circle cx="80" cy="80" r="64" fill="none" stroke="#34d399" stroke-opacity="0.35" stroke-width="2"/>
+    <text x="80" y="92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="700" letter-spacing="2" fill="#ffffff">AS</text>
+    <text x="80" y="120" text-anchor="middle" font-family="monospace" font-size="12" font-weight="600" letter-spacing="1.5" fill="#a7f3d0">R.PH • UPPC</text>
   </svg>`
 )}`;
 

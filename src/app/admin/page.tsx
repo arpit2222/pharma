@@ -289,6 +289,7 @@ export default function AdminDashboardPage() {
                     year: "numeric",
                     hour: "2-digit",
                     minute: "2-digit",
+                    timeZone: "Asia/Kolkata",
                   })}
                 </strong>{" "}
                 • Active Public SKUs: <strong>{medicines.length}</strong>

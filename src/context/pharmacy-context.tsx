@@ -525,7 +525,7 @@ export function PharmacyProvider({ children }: { children: React.ReactNode }) {
         setStoreMode,
         lang,
         setLang,
-        isSupabaseConnected: isSupabaseConfigured && syncStatus === "live",
+        isSupabaseConnected: isSupabaseConfigured,
         syncStatus,
         compliance,
         updateProfile,

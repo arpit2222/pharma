@@ -41,6 +41,7 @@ export function InspectorVerifyDialog({
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "Asia/Kolkata",
   });
 
   const inStockCount = medicines.filter((m) => m.stockStatus === "in_stock").length;
@@ -48,7 +49,7 @@ export function InspectorVerifyDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-2 text-teal-700 mb-1">
             <ShieldCheck className="h-5 w-5" />
@@ -153,7 +154,7 @@ export function InspectorVerifyDialog({
               className="flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50/60 px-2.5 py-2 text-emerald-900 font-medium"
             >
               <FileCheck2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-              <span className="truncate">{item}</span>
+              <span className="leading-tight">{item}</span>
             </div>
           ))}
         </div>

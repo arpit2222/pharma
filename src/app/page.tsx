@@ -121,6 +121,7 @@ export default function PublicCompliancePortalPage() {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "Asia/Kolkata",
   });
 
   const renderStatusBadge = (status: StockStatus, qty: number) => {
@@ -543,7 +544,7 @@ export default function PublicCompliancePortalPage() {
             <CardContent className="p-0">
               {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto border-t border-slate-100">
-                <Table>
+                <Table className="[&_th]:px-2.5 [&_td]:px-2.5">
                   <TableHeader className="bg-slate-50/90">
                     <TableRow>
                       <TableHead className="font-semibold text-slate-700">
